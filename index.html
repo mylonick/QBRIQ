@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QBRIQ | Mobile loyalty, since 2016</title>
+<meta name="description" content="QBRIQ is a mobile loyalty project started in Thessaloniki, Greece, in 2016.">
+<link rel="canonical" href="https://qbriq.com/">
+<meta name="theme-color" content="#e9ebef">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjI2IDEwIDM5NiA0MjciPjxwYXRoIGZpbGw9IiMwYTRhNWEiIGQ9Ik0yMTggMTQgMzg3IDExMCAxOTkgMjE0IDI5IDEyMHoiLz48cGF0aCBmaWxsPSIjMDExZTI4IiBkPSJNMjkgMTE5LjUwMCAxOTkgMjEzLjUwMCAyMDMgNDMzIDMzIDMzN3oiLz48cGF0aCBmaWxsPSIjM2ZiNWJmIiBkPSJNMTk5IDIxNCAzODcgMTEwIDM5MCAyOTcgNDE3IDMxMyAzOTMgMzU2IDM2NyAzNDIgMjAzIDQzM3oiLz48cGF0aCBmaWxsPSIjMDExZTI4IiBkPSJNMjM2IDIzNiAzNTIgMTcyIDM1NCAyNzcgMzM0IDI2NiAzMDkgMzEwIDMyOCAzMjEgMjM4IDM3MXoiLz48cGF0aCBmaWxsPSIjMGE0YTVhIiBkPSJNMjM2IDIzNiAyNjAgMjIzIDMzNCAyNjYgMzA5IDMxMCAyMzYgMjY4eiIvPjwvc3ZnPg==">
+<style>
+  :root { --bg:#e9ebef; --ink:#011e28; --soft:#0a4a5a; --line:#9db4bd; --stamp:#3fb5bf; }
+  * { box-sizing:border-box; }
+  body {
+    margin:0; min-height:100vh; min-height:100svh; background:var(--bg); color:var(--ink);
+    font-family:"Avenir Next",Avenir,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    display:grid; padding:clamp(24px,5vw,64px);
+  }
+  main { align-self:center; width:100%; max-width:860px; margin:0 auto; }
+  .brand { display:flex; align-items:center; gap:clamp(12px,3vw,32px); }
+  .logo { flex:none; width:clamp(68px,18vw,190px); height:auto; display:block; }
+  h1 { margin:0; font-size:clamp(3.7rem,17vw,10.5rem); line-height:1; letter-spacing:-.045em; font-weight:700; }
+  .card { display:grid; grid-template-columns:repeat(10,1fr); gap:clamp(5px,1.2vw,12px); margin:clamp(28px,5vw,48px) 0; }
+  .card i { aspect-ratio:1; border:2px solid var(--line); border-radius:50%; overflow:hidden; }
+  .card i::before { content:""; display:block; width:100%; height:100%; border-radius:50%; background:var(--stamp); transform:scale(0); }
+  .card i.on { border-color:var(--stamp); }
+  .card i.on::before { transform:scale(1.1); }
+  p { margin:0 0 1.1em; max-width:34em; font-size:clamp(1.1rem,2.2vw,1.35rem); line-height:1.5; }
+  a { color:inherit; text-decoration-color:var(--stamp); text-decoration-thickness:2px; text-underline-offset:.2em; }
+  a:hover { color:var(--soft); }
+  a:focus-visible { outline:3px solid var(--soft); outline-offset:4px; }
+</style>
+</head>
+<body>
+<main>
+  <div class="brand">
+    <svg class="logo" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="26 10 396 427"><path fill="#0a4a5a" d="M218 14 387 110 199 214 29 120z"/><path fill="#011e28" d="M29 119.500 199 213.500 203 433 33 337z"/><path fill="#3fb5bf" d="M199 214 387 110 390 297 417 313 393 356 367 342 203 433z"/><path fill="#011e28" d="M236 236 352 172 354 277 334 266 309 310 328 321 238 371z"/><path fill="#0a4a5a" d="M236 236 260 223 334 266 309 310 236 268z"/></svg>
+    <h1>QBRIQ</h1>
+  </div>
+  <div class="card" aria-hidden="true">
+    <i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i>
+  </div>
+  <p>QBRIQ started in Thessaloniki, Greece, in 2016. We built branded mobile loyalty apps that helped local businesses reward their regular customers.</p>
+  <p>For anything about QBRIQ, write to <span id="mail">info [at] qbriq [dot] com</span>.</p>
+</main>
+<script>
+  // Email is assembled here so it never appears in the page source.
+  (function () {
+    var box = document.getElementById("mail"), a = document.createElement("a");
+    var addr = ["info", ["qbriq", "com"].join(".")].join(String.fromCharCode(64));
+    a.href = "mail" + "to:" + addr;
+    a.textContent = addr;
+    box.replaceWith(a);
+  })();
+
+  // Loading dots: fill one by one, hold, empty together, repeat.
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    document.querySelectorAll(".card i").forEach(function (dot, n) {
+      dot.classList.remove("on");
+      var from = 0.04 + n * 0.075;
+      dot.animate([
+        { transform: "scale(0)", offset: 0 },
+        { transform: "scale(0)", offset: from, easing: "ease-out" },
+        { transform: "scale(1.1)", offset: from + 0.07 },
+        { transform: "scale(1.1)", offset: 0.92, easing: "ease-in" },
+        { transform: "scale(0)", offset: 1 }
+      ], { duration: 9000, iterations: Infinity, pseudoElement: "::before" });
+    });
+  }
+</script>
+</body>
+</html>
